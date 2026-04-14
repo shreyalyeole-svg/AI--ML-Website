@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Intelligence Hub — Premium Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="logo-cube">
+        <span>AI</span>
+      </div>
+      <span class="logo-text">Intelligence<span class="accent"> Hub</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#ml" class="nav-link active" data-tab="ml">ML</a>
+      <a href="#dl" class="nav-link" data-tab="dl">Deep Learning</a>
+      <a href="#tools" class="nav-link" data-tab="tools">Tools</a>
+      <a href="#ds" class="nav-link" data-tab="ds">Data Science</a>
+      <a href="#roadmap" class="nav-link" data-tab="roadmap">Roadmap</a>
+    </div>
+    <div class="nav-badge">
+      <span class="live-dot"></span> Live Dashboard
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="tag-dot"></span>
+        Premium AI &amp; Data Science Ecosystem
+      </div>
+      <h1 class="hero-title">
+        The Complete<br />
+        <span class="title-gradient">AI Universe</span>
+      </h1>
+      <p class="hero-desc">
+        Explore every algorithm, architecture, tool, and pipeline
+        in the AI + Data Science universe — interactive 3D visuals
+        and real-time exploration.
+      </p>
+
+      <!-- 3D Cube -->
+      <div class="cube-scene" aria-hidden="true">
+        <div class="cube" id="hero-cube">
+          <div class="face front">ML</div>
+          <div class="face back">NLP</div>
+          <div class="face left">CV</div>
+          <div class="face right">RL</div>
+          <div class="face top">DL</div>
+          <div class="face bottom">DS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat"><span class="stat-val" data-target="50">0</span><span class="stat-plus">+</span><div class="stat-lbl">Algorithms</div></div>
+      <div class="stat"><span class="stat-val" data-target="12">0</span><div class="stat-lbl">DL Architectures</div></div>
+      <div class="stat"><span class="stat-val" data-target="30">0</span><span class="stat-plus">+</span><div class="stat-lbl">AI Tools</div></div>
+      <div class="stat"><span class="stat-val" data-target="7">0</span><div class="stat-lbl">Pipeline Stages</div></div>
+      <div class="stat"><span class="stat-val" data-target="6">0</span><div class="stat-lbl">LLM Models</div></div>
+    </div>
+  </header>
+
+  <!-- Tab Buttons -->
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" data-target="ml">🧮 Machine Learning</button>
+      <button class="tab-btn" data-target="dl">🧠 Deep Learning</button>
+      <button class="tab-btn" data-target="tools">⚡ AI Tools</button>
+      <button class="tab-btn" data-target="ds">📊 Data Science</button>
+      <button class="tab-btn" data-target="roadmap">🗺 Roadmap</button>
+    </div>
+  </div>
+
+  <main class="main-content">
+
+    <!-- ── ML Section ── -->
+    <section class="tab-section active" id="tab-ml">
+      <div class="section-header">
+        <div>
+          <h2 class="sec-title">Machine Learning</h2>
+          <p class="sec-sub">Core algorithms by category</p>
+        </div>
+        <span class="sec-badge">7 categories · 50+ algorithms</span>
+      </div>
+
+      <div class="card-grid">
+        <div class="card card--purple">
+          <div class="card-shine"></div>
+          <div class="card-icon">📈</div>
+          <div class="card-tag tag--purple">Supervised</div>
+          <h3>Linear &amp; Logistic Regression</h3>
+          <p>Foundational regression and classification. Ridge/Lasso regularization prevents overfitting. Logistic uses sigmoid for probability output.</p>
+          <div class="card-footer">
+            <span class="chip chip--purple">House prices</span>
+            <span class="chip chip--purple">Risk scoring</span>
+          </div>
+        </div>
+        <div class="card card--teal">
+          <div class="card-shine"></div>
+          <div class="card-icon">🌳</div>
+          <div class="card-tag tag--teal">Ensemble</div>
+          <h3>Random Forest &amp; XGBoost</h3>
+          <p>RF uses bagging over decision trees. XGBoost adds gradient boosting. LightGBM is 10× faster on large datasets. Dominates Kaggle competitions.</p>
+          <div class="card-footer">
+            <span class="chip chip--teal">Fraud detection</span>
+            <span class="chip chip--teal">Tabular SOTA</span>
+          </div>
+        </div>
+        <div class="card card--blue">
+          <div class="card-shine"></div>
+          <div class="card-icon">🔵</div>
+          <div class="card-tag tag--blue">Supervised</div>
+          <h3>Support Vector Machine</h3>
+          <p>Finds maximum-margin hyperplane. RBF kernel maps non-linear data to higher dims. Best for small, high-dimensional datasets.</p>
+          <div class="card-footer">
+            <span class="chip chip--blue">Bioinformatics</span>
+            <span class="chip chip--blue">Text class.</span>
+          </div>
+        </div>
+        <div class="card card--amber">
+          <div class="card-shine"></div>
+          <div class="card-icon">📦</div>
+          <div class="card-tag tag--amber">Unsupervised</div>
+          <h3>K-Means · DBSCAN · HDBSCAN</h3>
+          <p>K-Means partitions into k clusters. DBSCAN finds density-based arbitrary shapes. HDBSCAN is the modern robust version.</p>
+          <div class="card-footer">
+            <span class="chip chip--amber">Customer segments</span>
+            <span class="chip chip--amber">Anomaly</span>
+          </div>
+        </div>
+        <div class="card card--pink">
+          <div class="card-shine"></div>
+          <div class="card-icon">🎮</div>
+          <div class="card-tag tag--pink">Reinforcement</div>
+          <h3>Q-Learning · DQN · PPO · SAC</h3>
+          <p>Q-Learning tabular RL. DQN adds deep networks. PPO is the RLHF backbone powering ChatGPT fine-tuning. SAC maximises entropy.</p>
+          <div class="card-footer">
+            <span class="chip chip--pink">Game AI</span>
+            <span class="chip chip--pink">LLM RLHF</span>
+          </div>
+        </div>
+        <div class="card card--green">
+          <div class="card-shine"></div>
+          <div class="card-icon">🎲</div>
+          <div class="card-tag tag--green">Probabilistic</div>
+          <h3>Naive Bayes · GMM · LDA</h3>
+          <p>NB applies Bayes with conditional independence. GMM fits Gaussian components. LDA extracts document topics via Dirichlet priors.</p>
+          <div class="card-footer">
+            <span class="chip chip--green">Spam filter</span>
+            <span class="chip chip--green">Topic models</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accuracy Chart -->
+      <div class="section-header" style="margin-top:3rem">
+        <div><h2 class="sec-title" style="font-size:1.3rem">Algorithm Benchmark</h2></div>
+      </div>
+      <div class="bars-card">
+        <div class="bar-row"><span class="bar-lbl">XGBoost / GBDT</span><div class="bar-track"><div class="bar-fill bar--gradient1" style="--w:97%"></div></div><span class="bar-pct">97%</span></div>
+        <div class="bar-row"><span class="bar-lbl">Neural Network</span><div class="bar-track"><div class="bar-fill bar--gradient2" style="--w:99%"></div></div><span class="bar-pct">99%</span></div>
+        <div class="bar-row"><span class="bar-lbl">Random Forest</span><div class="bar-track"><div class="bar-fill bar--gradient3" style="--w:93%"></div></div><span class="bar-pct">93%</span></div>
+        <div class="bar-row"><span class="bar-lbl">SVM (RBF)</span><div class="bar-track"><div class="bar-fill bar--gradient1" style="--w:89%"></div></div><span class="bar-pct">89%</span></div>
+        <div class="bar-row"><span class="bar-lbl">Logistic Reg.</span><div class="bar-track"><div class="bar-fill bar--gradient3" style="--w:80%"></div></div><span class="bar-pct">80%</span></div>
+        <div class="bar-row"><span class="bar-lbl">KNN (k=5)</span><div class="bar-track"><div class="bar-fill bar--gradient2" style="--w:85%"></div></div><span class="bar-pct">85%</span></div>
+      </div>
+    </section>
+
+    <!-- ── DL Section ── -->
+    <section class="tab-section" id="tab-dl">
+      <div class="section-header">
+        <div>
+          <h2 class="sec-title">Deep Learning Architectures</h2>
+          <p class="sec-sub">Neural network models explained</p>
+        </div>
+        <span class="sec-badge">8 architectures</span>
+      </div>
+
+      <div class="arch-grid">
+        <div class="arch-card" style="--accent:#3B82F6">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(59,130,246,.15);color:#60A5FA">🔬</div>
+            <div>
+              <div class="arch-name">CNN</div>
+              <div class="arch-sub">Convolutional Neural Network</div>
+            </div>
+          </div>
+          <div class="arch-vis">
+            <div class="av-bar" style="height:52px;background:rgba(59,130,246,.55)"></div>
+            <div class="av-bar" style="height:40px;background:rgba(59,130,246,.50)"></div>
+            <div class="av-bar" style="height:30px;background:rgba(59,130,246,.45)"></div>
+            <div class="av-bar" style="height:20px;background:rgba(59,130,246,.40)"></div>
+            <div class="av-bar" style="height:12px;background:rgba(59,130,246,.35)"></div>
+            <span class="vis-label">Conv → Pool → FC → Softmax</span>
+          </div>
+          <p class="arch-desc">Spatial feature extraction via sliding filters. Powers AlexNet, VGG, ResNet, EfficientNet, and Vision Transformers.</p>
+          <div class="chips">
+            <span class="chip chip--blue">Image classif.</span>
+            <span class="chip chip--blue">Object detection</span>
+            <span class="chip chip--blue">Medical imaging</span>
+            <span class="chip chip--blue">OCR</span>
+          </div>
+        </div>
+
+        <div class="arch-card" style="--accent:#10B981">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(16,185,129,.15);color:#34D399">🔄</div>
+            <div>
+              <div class="arch-name">RNN · LSTM · GRU</div>
+              <div class="arch-sub">Recurrent Networks</div>
+            </div>
+          </div>
+          <div class="arch-vis" style="align-items:center">
+            <div class="av-bar" style="height:36px;background:rgba(16,185,129,.5);flex:none;width:22px;border-radius:4px"></div>
+            <span style="color:#34D399;font-size:1rem;padding:0 3px">↻</span>
+            <div class="av-bar" style="height:46px;background:rgba(16,185,129,.5);flex:none;width:22px;border-radius:4px"></div>
+            <span style="color:#34D399;font-size:1rem;padding:0 3px">↻</span>
+            <div class="av-bar" style="height:54px;background:rgba(16,185,129,.5);flex:none;width:22px;border-radius:4px"></div>
+            <span class="vis-label">Sequential memory cells</span>
+          </div>
+          <p class="arch-desc">Processes sequences via hidden state. LSTM gates solve vanishing gradients. GRU is lighter. Largely replaced by Transformers for NLP.</p>
+          <div class="chips">
+            <span class="chip chip--green">Time series</span>
+            <span class="chip chip--green">Speech</span>
+            <span class="chip chip--green">Seq2Seq</span>
+          </div>
+        </div>
+
+        <div class="arch-card" style="--accent:#8B5CF6">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(139,92,246,.15);color:#A78BFA">⚡</div>
+            <div>
+              <div class="arch-name">Transformer</div>
+              <div class="arch-sub">Self-Attention Mechanism</div>
+            </div>
+          </div>
+          <div class="arch-vis">
+            <div class="av-bar" style="height:50px;background:rgba(139,92,246,.5)"></div>
+            <div class="av-bar" style="height:60px;background:rgba(139,92,246,.6)"></div>
+            <div class="av-bar" style="height:50px;background:rgba(139,92,246,.5)"></div>
+            <div class="av-bar" style="height:60px;background:rgba(139,92,246,.6)"></div>
+            <span class="vis-label">MHA → FFN → LayerNorm × N</span>
+          </div>
+          <p class="arch-desc">Parallel processing via multi-head attention. Foundation of GPT-4, Claude, Gemini, Llama, BERT. ViT applies it to images.</p>
+          <div class="chips">
+            <span class="chip chip--purple">LLMs</span>
+            <span class="chip chip--purple">Code gen</span>
+            <span class="chip chip--purple">Multimodal</span>
+            <span class="chip chip--purple">Vision Transformer</span>
+          </div>
+        </div>
+
+        <div class="arch-card" style="--accent:#F59E0B">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(245,158,11,.15);color:#FCD34D">🎭</div>
+            <div>
+              <div class="arch-name">GAN</div>
+              <div class="arch-sub">Generative Adversarial Network</div>
+            </div>
+          </div>
+          <div class="arch-vis" style="align-items:center;justify-content:flex-start;gap:8px">
+            <div style="font-size:.7rem;color:#FCD34D;font-weight:700;background:rgba(245,158,11,.15);padding:6px 10px;border-radius:8px">GENERATOR</div>
+            <div style="color:#94A3B8;font-size:.9rem">⟷</div>
+            <div style="font-size:.7rem;color:#F87171;font-weight:700;background:rgba(239,68,68,.15);padding:6px 10px;border-radius:8px">DISCRIMINATOR</div>
+          </div>
+          <p class="arch-desc">Minimax game: Generator fools Discriminator. StyleGAN3 creates photorealistic faces. CycleGAN does unpaired image translation.</p>
+          <div class="chips">
+            <span class="chip chip--amber">Image synthesis</span>
+            <span class="chip chip--amber">Style transfer</span>
+            <span class="chip chip--amber">Data augment.</span>
+          </div>
+        </div>
+
+        <div class="arch-card" style="--accent:#14B8A6">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(20,184,166,.15);color:#2DD4BF">🌊</div>
+            <div>
+              <div class="arch-name">Diffusion Models</div>
+              <div class="arch-sub">Denoising Score Matching</div>
+            </div>
+          </div>
+          <div class="arch-vis" style="align-items:center;gap:6px">
+            <span style="font-size:.65rem;color:#94A3B8">noise</span>
+            <span style="color:#2DD4BF;font-size:.85rem">→ denoise T steps →</span>
+            <span style="font-size:.65rem;color:#2DD4BF;font-weight:600">image</span>
+          </div>
+          <p class="arch-desc">Forward process adds Gaussian noise; reverse process (U-Net) denoises. Powers Stable Diffusion, DALL-E 3, Sora, Midjourney.</p>
+          <div class="chips">
+            <span class="chip chip--teal">Stable Diffusion</span>
+            <span class="chip chip--teal">DALL-E 3</span>
+            <span class="chip chip--teal">Sora</span>
+          </div>
+        </div>
+
+        <div class="arch-card" style="--accent:#EC4899">
+          <div class="arch-head">
+            <div class="arch-ico" style="background:rgba(236,72,153,.15);color:#F472B6">🧩</div>
+            <div>
+              <div class="arch-name">Mamba / SSM</div>
+              <div class="arch-sub">State Space Models 2024</div>
+            </div>
+          </div>
+          <div class="arch-vis" style="align-items:center;gap:6px">
+            <span style="font-size:.65rem;color:#94A3B8">O(n)</span>
+            <span style="color:#F472B6;font-size:.85rem">selective state space →</span>
+            <span style="font-size:.65rem;color:#F472B6;font-weight:600">output</span>
+          </div>
+          <p class="arch-desc">Linear complexity vs Transformer's quadratic. Mamba-2 matches GPT-4 quality at fraction of compute for very long sequences.</p>
+          <div class="chips">
+            <span class="chip chip--pink">Long context</span>
+            <span class="chip chip--pink">Genomics</span>
+            <span class="chip chip--pink">Linear scaling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Tools Section ── -->
+    <section class="tab-section" id="tab-tools">
+      <div class="section-header">
+        <div>
+          <h2 class="sec-title">AI Tools Ecosystem</h2>
+          <p class="sec-sub">Production-grade tools for every AI workflow</p>
+        </div>
+        <span class="sec-badge">2024 – 2025</span>
+      </div>
+
+      <div class="tools-grid">
+        <div class="tool-card" style="--tc:#8B5CF6">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(139,92,246,.15)">🤖</div>
+            <div><div class="tool-name" style="color:#A78BFA">Grok 3 (xAI)</div><div class="tool-cat">LLM · Real-time reasoning</div></div>
+          </div>
+          <p class="tool-desc">xAI's flagship with real-time X/Twitter data. "Think" mode for deep step-by-step reasoning. Beats GPT-4o on AIME math. Aurora image generation built-in.</p>
+          <div class="chips"><span class="chip chip--purple">Real-time web</span><span class="chip chip--purple">Math reasoning</span><span class="chip chip--purple">Image gen</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#3B82F6">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(59,130,246,.15)">🎭</div>
+            <div><div class="tool-name" style="color:#60A5FA">Playwright</div><div class="tool-cat">Browser automation · AI agents</div></div>
+          </div>
+          <p class="tool-desc">Microsoft's cross-browser automation — Chromium, Firefox, WebKit. Powers AI web agents, scraping pipelines, visual regression testing, and autonomous browser tasks.</p>
+          <div class="chips"><span class="chip chip--blue">Web agents</span><span class="chip chip--blue">E2E testing</span><span class="chip chip--blue">Scraping</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#14B8A6">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(20,184,166,.15)">🦜</div>
+            <div><div class="tool-name" style="color:#2DD4BF">LangChain / LangGraph</div><div class="tool-cat">LLM orchestration</div></div>
+          </div>
+          <p class="tool-desc">Chains, agents, memory, RAG pipelines. LangGraph adds cyclical multi-agent workflows. LangSmith for observability and tracing of LLM calls in production.</p>
+          <div class="chips"><span class="chip chip--teal">RAG</span><span class="chip chip--teal">Multi-agent</span><span class="chip chip--teal">Memory</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#F59E0B">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(245,158,11,.15)">🔗</div>
+            <div><div class="tool-name" style="color:#FCD34D">Hugging Face</div><div class="tool-cat">Model hub · Transformers</div></div>
+          </div>
+          <p class="tool-desc">700,000+ models. Transformers, Diffusers, PEFT for fine-tuning. Inference Endpoints for instant serverless deployment. Spaces for demo hosting.</p>
+          <div class="chips"><span class="chip chip--amber">Model hub</span><span class="chip chip--amber">Fine-tuning</span><span class="chip chip--amber">Serverless</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#EF4444">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(239,68,68,.15)">🔥</div>
+            <div><div class="tool-name" style="color:#F87171">PyTorch 2.x</div><div class="tool-cat">Deep learning framework</div></div>
+          </div>
+          <p class="tool-desc">torch.compile() gives 2× speedup. TorchDynamo for graph capture. FlexAttention for custom attention patterns. Preferred by all frontier AI labs for research.</p>
+          <div class="chips"><span class="chip chip--red">Research</span><span class="chip chip--red">CUDA graphs</span><span class="chip chip--red">torch.compile</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#10B981">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(16,185,129,.15)">🌊</div>
+            <div><div class="tool-name" style="color:#34D399">TensorFlow · JAX</div><div class="tool-cat">Production ML</div></div>
+          </div>
+          <p class="tool-desc">TF Serving for scalable inference. TFLite for mobile/edge. JAX + XLA compiles to any accelerator. Flax and Equinox for research-grade neural nets.</p>
+          <div class="chips"><span class="chip chip--green">TPU/GPU</span><span class="chip chip--green">TFLite</span><span class="chip chip--green">JAX JIT</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#EC4899">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(236,72,153,.15)">🤝</div>
+            <div><div class="tool-name" style="color:#F472B6">CrewAI · AutoGen</div><div class="tool-cat">Multi-agent frameworks</div></div>
+          </div>
+          <p class="tool-desc">CrewAI orchestrates role-based AI crews. AutoGen (Microsoft) enables conversational multi-agent systems. Both support tool use, code execution, and human-in-the-loop.</p>
+          <div class="chips"><span class="chip chip--pink">Multi-agent</span><span class="chip chip--pink">Role-based</span><span class="chip chip--pink">Tool use</span></div>
+        </div>
+        <div class="tool-card" style="--tc:#8B5CF6">
+          <div class="tool-head">
+            <div class="tool-ico" style="background:rgba(139,92,246,.15)">🔭</div>
+            <div><div class="tool-name" style="color:#A78BFA">Ollama · LM Studio</div><div class="tool-cat">Local LLM inference</div></div>
+          </div>
+          <p class="tool-desc">Run Llama 3.3, Mistral, Gemma, Phi-4, Qwen locally. Ollama exposes OpenAI-compatible REST API. LM Studio GUI for quantized GGUF models on consumer hardware.</p>
+          <div class="chips"><span class="chip chip--purple">Privacy-first</span><span class="chip chip--purple">GGUF</span><span class="chip chip--purple">Local GPU</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DS Section ── -->
+    <section class="tab-section" id="tab-ds">
+      <div class="section-header">
+        <div>
+          <h2 class="sec-title">Data Science Pipeline</h2>
+          <p class="sec-sub">End-to-end production workflow</p>
+        </div>
+        <span class="sec-badge">7-stage pipeline</span>
+      </div>
+
+      <div class="pipeline">
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(139,92,246,.15);color:#A78BFA;border-color:rgba(139,92,246,.3)">01</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#A78BFA">Data Collection &amp; Ingestion</div>
+            <p class="pipe-desc">Apache Kafka for real-time streaming. Airflow / Prefect for batch ETL. Scrapy + Playwright for web data. S3/GCS/Azure Blob as data lakes. Delta Lake + Parquet for ACID compliance.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--purple">Kafka</span><span class="chip chip--purple">Airflow</span><span class="chip chip--purple">Delta Lake</span><span class="chip chip--purple">Parquet</span></div>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(59,130,246,.15);color:#60A5FA;border-color:rgba(59,130,246,.3)">02</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#60A5FA">Data Cleaning &amp; EDA</div>
+            <p class="pipe-desc">Pandas / Polars (10× faster). Great Expectations for data quality. Evidently for drift detection. Profiling with ydata-profiling. Missing value imputation: KNN, MICE, iterative.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--blue">Pandas</span><span class="chip chip--blue">Polars</span><span class="chip chip--blue">Great Expectations</span></div>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(20,184,166,.15);color:#2DD4BF;border-color:rgba(20,184,166,.3)">03</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#2DD4BF">Feature Engineering</div>
+            <p class="pipe-desc">Scikit-learn Pipelines for transforms. SHAP + LIME for explainability. Feast feature store for reusable features. Embeddings from sentence-transformers for text.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--teal">SHAP</span><span class="chip chip--teal">LIME</span><span class="chip chip--teal">Feast</span><span class="chip chip--teal">Embeddings</span></div>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(245,158,11,.15);color:#FCD34D;border-color:rgba(245,158,11,.3)">04</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#FCD34D">Model Training &amp; HPO</div>
+            <p class="pipe-desc">Optuna / Ray Tune for Bayesian hyperparameter search. Distributed training: Horovod, DeepSpeed, FSDP. Mixed precision (bfloat16) for 2× memory savings.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--amber">Optuna</span><span class="chip chip--amber">Ray Tune</span><span class="chip chip--amber">DeepSpeed</span><span class="chip chip--amber">FSDP</span></div>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(16,185,129,.15);color:#34D399;border-color:rgba(16,185,129,.3)">05</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#34D399">Deployment &amp; Serving</div>
+            <p class="pipe-desc">FastAPI + Docker + Kubernetes for scalable REST inference. BentoML / Ray Serve for ML-specific serving. Triton Inference Server for GPU batching. CI/CD with ArgoCD.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--green">FastAPI</span><span class="chip chip--green">Kubernetes</span><span class="chip chip--green">Triton</span><span class="chip chip--green">ArgoCD</span></div>
+          </div>
+        </div>
+        <div class="pipe-item">
+          <div class="pipe-num" style="background:rgba(236,72,153,.15);color:#F472B6;border-color:rgba(236,72,153,.3)">06</div>
+          <div class="pipe-content">
+            <div class="pipe-title" style="color:#F472B6">Monitoring &amp; MLOps</div>
+            <p class="pipe-desc">Evidently for data/model drift. Prometheus + Grafana for metrics. Feature drift triggers automatic retraining. MLflow Model Registry for versioning. Responsible AI: fairness audits.</p>
+            <div class="chips" style="margin-top:.6rem"><span class="chip chip--pink">Evidently</span><span class="chip chip--pink">Grafana</span><span class="chip chip--pink">Auto-retrain</span><span class="chip chip--pink">Fairness AI</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Roadmap Section ── -->
+    <section class="tab-section" id="tab-roadmap">
+      <div class="section-header">
+        <div>
+          <h2 class="sec-title">AI Learning Roadmap</h2>
+          <p class="sec-sub">From beginner to expert — 6 stages</p>
+        </div>
+      </div>
+
+      <div class="roadmap">
+        <div class="roadmap-line"></div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#8B5CF6;box-shadow:0 0 20px rgba(139,92,246,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(139,92,246,.25)">
+            <div class="rm-badge" style="background:rgba(139,92,246,.15);color:#A78BFA">Stage 01</div>
+            <h3 class="rm-title">Mathematics Foundation</h3>
+            <p class="rm-desc">Linear algebra (matrices, eigenvectors, SVD). Calculus (gradients, chain rule, Jacobians). Probability &amp; statistics. Information theory (entropy, KL divergence).</p>
+            <div class="chips"><span class="chip chip--purple">3Blue1Brown</span><span class="chip chip--purple">Khan Academy</span><span class="chip chip--purple">Gilbert Strang</span></div>
+          </div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#3B82F6;box-shadow:0 0 20px rgba(59,130,246,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(59,130,246,.25)">
+            <div class="rm-badge" style="background:rgba(59,130,246,.15);color:#60A5FA">Stage 02</div>
+            <h3 class="rm-title">Python &amp; Data Manipulation</h3>
+            <p class="rm-desc">NumPy vectorized ops. Pandas for tabular data. Matplotlib/Seaborn for EDA. Polars for performance. SQL for querying. Jupyter notebooks workflow.</p>
+            <div class="chips"><span class="chip chip--blue">NumPy</span><span class="chip chip--blue">Pandas</span><span class="chip chip--blue">SQL</span><span class="chip chip--blue">Polars</span></div>
+          </div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#14B8A6;box-shadow:0 0 20px rgba(20,184,166,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(20,184,166,.25)">
+            <div class="rm-badge" style="background:rgba(20,184,166,.15);color:#2DD4BF">Stage 03</div>
+            <h3 class="rm-title">Classical Machine Learning</h3>
+            <p class="rm-desc">Scikit-learn for all classic algorithms. XGBoost, LightGBM, CatBoost for tabular data. Feature engineering, cross-validation, model selection. Kaggle competitions for practice.</p>
+            <div class="chips"><span class="chip chip--teal">Scikit-learn</span><span class="chip chip--teal">XGBoost</span><span class="chip chip--teal">Kaggle</span></div>
+          </div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#F59E0B;box-shadow:0 0 20px rgba(245,158,11,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(245,158,11,.25)">
+            <div class="rm-badge" style="background:rgba(245,158,11,.15);color:#FCD34D">Stage 04</div>
+            <h3 class="rm-title">Deep Learning Core</h3>
+            <p class="rm-desc">PyTorch tensors, autograd, DataLoader. Build CNNs, RNNs, Transformers from scratch. Training loops, loss functions, optimizers. Andrej Karpathy's NanoGPT is essential.</p>
+            <div class="chips"><span class="chip chip--amber">PyTorch</span><span class="chip chip--amber">NanoGPT</span><span class="chip chip--amber">fast.ai</span></div>
+          </div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#10B981;box-shadow:0 0 20px rgba(16,185,129,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(16,185,129,.25)">
+            <div class="rm-badge" style="background:rgba(16,185,129,.15);color:#34D399">Stage 05</div>
+            <h3 class="rm-title">Specialization Track</h3>
+            <p class="rm-desc">Choose: NLP (fine-tune LLMs, RAG, LangChain) · Computer Vision (YOLO, SAM, ViT) · MLOps (Docker, K8s, MLflow) · Generative AI (diffusion, LoRA fine-tuning).</p>
+            <div class="chips"><span class="chip chip--green">NLP</span><span class="chip chip--green">CV</span><span class="chip chip--green">MLOps</span><span class="chip chip--green">GenAI</span></div>
+          </div>
+        </div>
+        <div class="rm-step">
+          <div class="rm-dot" style="background:#EC4899;box-shadow:0 0 20px rgba(236,72,153,.5)"></div>
+          <div class="rm-card" style="border-color:rgba(236,72,153,.25)">
+            <div class="rm-badge" style="background:rgba(236,72,153,.15);color:#F472B6">Stage 06</div>
+            <h3 class="rm-title">Production &amp; Research</h3>
+            <p class="rm-desc">Deploy models at scale with FastAPI + K8s. Read ArXiv papers. Contribute to open-source. Build a portfolio of end-to-end projects. Follow: Anthropic, OpenAI, DeepMind, Meta AI.</p>
+            <div class="chips"><span class="chip chip--pink">ArXiv</span><span class="chip chip--pink">GitHub</span><span class="chip chip--pink">Production</span><span class="chip chip--pink">Research</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">AI Intelligence Hub</span>
+      <span class="footer-note">Built with HTML · CSS · Three.js · React · Animations</span>
+    </div>
+  </footer>
+
+  <script src="animation.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
